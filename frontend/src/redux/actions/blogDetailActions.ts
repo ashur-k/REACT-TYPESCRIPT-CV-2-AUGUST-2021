@@ -4,10 +4,10 @@ import { BlogDetailsActionType } from "../constants/blogDetailConstants";
 import { BlogDetailAction } from "../interfaces/BlogDetailInterface";
 import getErrorMessage from "../../helperFunctions/getErrorMessage";
 
-export const blogDetail = (id: Number) => async (dispatch: Dispatch<BlogDetailAction>) => {
+export const blogDetail = (slug: string) => async (dispatch: Dispatch<BlogDetailAction>) => {
   try {
     dispatch({ type: BlogDetailsActionType.BLOG_DETAIL_REQUEST });
-    const { data } = await axios.get(`/api/blog/${id}`);
+    const { data } = await axios.get(`/api/blog/${slug}`);
 
     dispatch({
       type: BlogDetailsActionType.BLOG_DETAIL_SUCCESS,

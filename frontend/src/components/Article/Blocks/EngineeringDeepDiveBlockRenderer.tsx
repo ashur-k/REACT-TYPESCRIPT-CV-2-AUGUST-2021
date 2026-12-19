@@ -1,4 +1,5 @@
 import type { BlogBlock } from "../../../redux/interfaces/BlogArticleInterface";
+import ArticleGallery from "./ArticleGallery/ArticleGallery";
 import CopyButton from "../UI/CopyButton";
 
 interface EngineeringDeepDiveBlockRendererProps {
@@ -158,6 +159,9 @@ const EngineeringDeepDiveBlockRenderer = ({ blocks }: EngineeringDeepDiveBlockRe
                 {renderParagraphs(block.content)}
               </section>
             );
+
+          case "gallery":
+            return <ArticleGallery key={block.id} block={block} />;
 
           default:
             return null;

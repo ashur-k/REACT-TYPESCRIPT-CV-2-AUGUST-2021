@@ -1,0 +1,128 @@
+.developer-notes-header {
+  width: 100%;
+  padding: 85px 32px 75px;
+  background: #faf9f6;
+  color: #343b42;
+}
+
+.developer-notes-header__container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.developer-notes-header__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 27px;
+  color: #8b7558;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+
+.developer-notes-header__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #e6ded2;
+  border-radius: 50%;
+  background: #f1ede6;
+  color: #8b7558;
+  font-size: 15px;
+}
+
+.developer-notes-header h1 {
+  max-width: 780px;
+  margin: 0;
+  color: #343b42;
+  font-size: clamp(38px, 5vw, 57px);
+  font-weight: 650;
+  line-height: 1.17;
+  letter-spacing: -1.8px;
+}
+
+.developer-notes-header__overview {
+  max-width: 700px;
+  margin: 24px 0 32px;
+  color: #7b8084;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.developer-notes-header__divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 22px;
+  background: #e9e5de;
+}
+
+.developer-notes-header__metadata {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #858078;
+  font-size: 12px;
+}
+
+.developer-notes-header__date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.developer-notes-header__date span {
+  color: #a58b68;
+  font-size: 17px;
+}
+
+.developer-notes-header__separator {
+  color: #c1b8aa;
+}
+
+.developer-notes-header__reading-time {
+  color: #858078;
+}
+
+.developer-notes-header__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.developer-notes-header__categories span {
+  padding: 7px 12px;
+  border: 1px solid #e8e1d7;
+  border-radius: 3px;
+  color: #82715c;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+@media (max-width: 768px) {
+  .developer-notes-header {
+    padding: 60px 24px 55px;
+  }
+
+  .developer-notes-header h1 {
+    font-size: 42px;
+    letter-spacing: -1.2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .developer-notes-header {
+    padding: 45px 20px 40px;
+  }
+
+  .developer-notes-header h1 {
+    font-size: 33px;
+  }
+
+  .developer-notes-header__overview {
+    font-size: 15px;
+  }
+}

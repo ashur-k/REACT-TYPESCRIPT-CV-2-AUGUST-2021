@@ -1,16 +1,30 @@
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
+from django.utils.text import slugify
 
 
 class Blog(models.Model):
     class Meta:
         verbose_name_plural = "Blogs"
 
-    article_title = models.CharField(max_length=250, null=False, blank=False)
+    article_title = models.CharField(
+        max_length=300, null=False, blank=False, unique=True
+    )
     article_overview = models.TextField(null=True, blank=True)
     banner_image_path = models.ImageField(null=True, blank=True)
+    is_banner_image_visible = models.BooleanField(default=True)
     category = ArrayField(models.CharField(max_length=200, null=True, blank=True))
+    is_legacy = models.BooleanField(default=False)
     requirements = ArrayField(models.CharField(max_length=200))
+    slug = models.SlugField(max_length=300, null=True, blank=True, unique=True)
+    is_published = models.BooleanField(default=False)
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.article_title)
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.article_title

@@ -51,7 +51,7 @@ const Articles = () => {
                 </Card.Body>
 
                 <Card.Footer>
-                  <Link to={`/articles/${article.id}`}>Read article</Link>
+                  <Link to={`/articles/${article.slug}/`}>Read article</Link>
                 </Card.Footer>
               </Card>
             </Col>

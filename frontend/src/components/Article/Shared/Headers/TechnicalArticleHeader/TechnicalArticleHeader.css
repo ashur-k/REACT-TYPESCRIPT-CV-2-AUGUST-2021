@@ -1,0 +1,137 @@
+.technical-article-header {
+  width: 100%;
+  padding: 78px 32px 65px;
+  background: #ffffff;
+  color: #202b38;
+}
+
+.technical-article-header__container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.technical-article-header__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #3986c8;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.6px;
+}
+
+.technical-article-header__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 5px;
+  background: #eaf3fb;
+  color: #3986c8;
+  font-size: 16px;
+}
+
+.technical-article-header h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #202b38;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+}
+
+.technical-article-header__overview {
+  max-width: 760px;
+  margin: 24px 0 27px;
+  color: #65717f;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.technical-article-header__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.technical-article-header__categories span {
+  padding: 7px 13px;
+  border: 1px solid #dce5ed;
+  border-radius: 5px;
+  background: #f7fafd;
+  color: #3979ae;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.technical-article-header__divider {
+  width: 100%;
+  height: 1px;
+  margin: 32px 0 22px;
+  background: #e8edf2;
+}
+
+.technical-article-header__metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.technical-article-header__date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #566474;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.technical-article-header__date-icon {
+  color: #3986c8;
+  font-size: 18px;
+}
+
+.technical-article-header__reading-time {
+  color: #8793a0;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.technical-article-header__reading-time span {
+  padding: 0 5px;
+}
+
+@media (max-width: 768px) {
+  .technical-article-header {
+    padding: 55px 24px 45px;
+  }
+
+  .technical-article-header h1 {
+    font-size: 42px;
+    letter-spacing: -1.2px;
+  }
+
+  .technical-article-header__overview {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .technical-article-header {
+    padding: 42px 20px 35px;
+  }
+
+  .technical-article-header h1 {
+    font-size: 33px;
+  }
+
+  .technical-article-header__metadata {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
