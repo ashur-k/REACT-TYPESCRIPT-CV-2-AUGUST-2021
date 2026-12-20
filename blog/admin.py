@@ -1,10 +1,12 @@
 from typing import ClassVar
 
+import nested_admin
 from django.contrib import admin
 
 from .models import (
     Blog,
     BlogBlock,
+    BlogBlockImage,
     BlogPresentation,
     BlogReadingLink,
     BlogSection,
@@ -14,15 +16,16 @@ from .models import (
 )
 
 
-class BlogPresentationInline(admin.StackedInline):
-    model = BlogPresentation
+class BlogBlockImageInline(nested_admin.NestedStackedInline):
+    model = BlogBlockImage
     extra = 1
-    max_num = 1
 
 
-class BlogBlockInline(admin.StackedInline):
+class BlogBlockInline(nested_admin.NestedStackedInline):
     model = BlogBlock
     extra = 1
+    inlines: ClassVar[list] = [BlogBlockImageInline]
+
     fields = (
         "position",
         "is_disabled",
@@ -38,10 +41,18 @@ class BlogBlockInline(admin.StackedInline):
         js = ("blog/admin/blog_blocks_inline.js",)
 
 
+class BlogPresentationInline(nested_admin.NestedStackedInline):
+    model = BlogPresentation
+    extra = 1
+    max_num = 1
+
+
 @admin.register(Blog)
-class BlogAdmin(admin.ModelAdmin):
+class BlogAdmin(nested_admin.NestedModelAdmin):
     list_display = (
         "article_title",
+        "slug",
+        "is_published",
         "display_template",
     )
 
@@ -136,6 +147,7 @@ class BlogSectionImageAdmin(admin.ModelAdmin):
     )
 
 
+admin.site.register(BlogBlockImage)
 admin.site.register(BlogReadingLink)
 admin.site.register(BlogSectionCodeSnippet)
 admin.site.register(BlogSectionTerminalCommand)

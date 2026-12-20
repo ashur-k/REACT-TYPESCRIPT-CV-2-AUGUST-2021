@@ -1,8 +1,10 @@
 export interface Blog {
   id: number;
+  slug: string;
   article_title: string;
   article_overview: string;
   banner_image_path: string;
+  is_legacy: boolean;
 
   category: Category[];
   requirements: string[];
@@ -70,6 +72,8 @@ export interface BlogPresentation {
 export const blogs: Blog[] = [
   {
     id: 1,
+    slug: "react-and-django-drf-connectivity",
+    is_legacy: false,
     article_title: "React And Django (DRF) connectivity",
     article_overview:
       "To start with in development mode we are required running Django server and react server on 2 separate ports. Normally React runs at http://localhost:3000/ and django at http://localhost:8000/",

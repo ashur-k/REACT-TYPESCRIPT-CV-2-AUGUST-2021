@@ -22,24 +22,28 @@ const SiteLayout = ({ children }: SiteLayoutProps) => {
   const location = useLocation();
 
   // Adjust this condition if your actual BlogDetail route differs.
-  const isBlogDetailPage = /^\/blog-detail\/[^/]+\/?$/.test(location.pathname);
+  const isArticleDetailPage = /^\/(?:blog-detail|articles)\/[^/]+\/?$/.test(location.pathname);
 
   return (
     <SiteSidebarContext.Provider value={{ setArticleHeadings }}>
       <Container
-        maxWidth={isBlogDetailPage ? false : "lg"}
-        className={`top_60 ${isBlogDetailPage ? "site-layout-container--blog-detail" : ""}`}
+        maxWidth={isArticleDetailPage ? false : "lg"}
+        className={`top_60 ${isArticleDetailPage ? "site-layout-container--blog-detail" : ""}`}
       >
-        <Grid container spacing={3} className={isBlogDetailPage ? "site-layout-blog-detail" : ""}>
+        <Grid
+          container
+          spacing={3}
+          className={isArticleDetailPage ? "site-layout-blog-detail" : ""}
+        >
           <Grid
             size={{ xs: 12, sm: 12, md: 12, lg: 12, xl: 3 }}
-            className={isBlogDetailPage ? "site-sidebar-grid" : ""}
+            className={isArticleDetailPage ? "site-sidebar-grid" : ""}
           >
-            {articleHeadings && isBlogDetailPage ? (
+            {articleHeadings && isArticleDetailPage ? (
               <aside className="site-sidebar-article">
                 <ArticleTableOfContents headings={articleHeadings} />
               </aside>
-            ) : !isBlogDetailPage ? (
+            ) : !isArticleDetailPage ? (
               <Profile />
             ) : null}
           </Grid>

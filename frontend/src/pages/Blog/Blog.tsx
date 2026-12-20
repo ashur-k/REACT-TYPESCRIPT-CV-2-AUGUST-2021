@@ -77,9 +77,11 @@ const Blog = () => {
                   <Box sx={{ m: 1, width: "100%", display: "flex" }}>
                     <BlogCard
                       blogId={blog.id}
+                      blogSlug={blog.slug}
                       blogTitle={blog.article_title}
                       blogOverview={blog.article_overview}
                       blogImagePath={blog.banner_image_path}
+                      isLegacy={blog.is_legacy}
                     />
                   </Box>
                 </Grid>

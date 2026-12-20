@@ -14,11 +14,12 @@ import SiteTitle from "../../components/SiteTitle/SiteTitle";
 import BlogDescription from "../../components/BlogDescription/BlogDescription";
 import BlogRequirements from "../../components/BlogRequirements/BlogRequirements";
 import BlogSteps from "../../components/LegacyBlogTemplate/BlogSteps/BlogSteps";
+import BlogAttributionFooter from "../../components/BlogAttributionFooter/BlogAttributionFooter";
 
 import "./BlogDetail.css";
 
 const BlogDetail = () => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const dispatch = useAppDispatch();
 
   const { loading, error, blogDetailData } = useTypedSelector((state) => state.blogDetail);
@@ -29,10 +30,10 @@ const BlogDetail = () => {
   const blogSections = blogs?.blog_sections ?? [];
 
   useEffect(() => {
-    if (id) {
-      dispatch(blogDetailAction(Number(id)));
+    if (slug) {
+      dispatch(blogDetailAction(slug));
     }
-  }, [dispatch, id]);
+  }, [dispatch, slug]);
 
   useEffect(() => {
     document.title = "Ash's Blogs-Details";
@@ -41,15 +42,15 @@ const BlogDetail = () => {
   return (
     <div>
       {loading ? (
-        <Grid container className="section pb_45 pt_45">
+        <Grid container className="section pb_20 pt_45">
           <Spinner animation="border" variant="danger" />
         </Grid>
       ) : error ? (
-        <Grid container className="section pb_45 pt_45">
+        <Grid container className="section pb_20 pt_45">
           <Alert variant="danger">{error}</Alert>
         </Grid>
       ) : (
-        <Grid container className="section pb_45 pt_45 blog-detail-page">
+        <Grid container className="section pb_20 pt_45 blog-detail-page">
           <SiteTitle title={blogs?.article_title ?? ""} />
 
           <Grid size={12}>
@@ -76,6 +77,10 @@ const BlogDetail = () => {
                 <BlogSteps blog_sections={blogSections} />
               </Grid>
             </Grid>
+          </Grid>
+
+          <Grid size={12} className="legacy-blog-attribution">
+            <BlogAttributionFooter />
           </Grid>
         </Grid>
       )}

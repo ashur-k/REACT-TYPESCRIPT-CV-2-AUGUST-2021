@@ -26,6 +26,16 @@
   padding: 0;
 }
 
+.legacy-blog-attribution .blog-attribution-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.legacy-blog-attribution .blog-attribution-footer-text {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
 @media (max-width: 768px) {
   .blog-detail-page {
     padding-left: 16px;

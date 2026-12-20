@@ -5,12 +5,8 @@ from . import views
 urlpatterns = [
     # Legacy blog API
     path("blogs/", views.getBlogs, name="blogs"),
-    path("blog/<str:pk>/", views.getBlog, name="blog"),
+    path("blog/<slug:slug>/", views.getBlog, name="blog"),
     # New blog API
     path("articles/", views.getBlogArticles, name="blog-articles"),
-    path(
-        "articles/<int:pk>/",
-        views.getBlogArticle,
-        name="blog-article",
-    ),
+    path("articles/<slug:slug>/", views.getBlogArticle, name="blog-article"),
 ]

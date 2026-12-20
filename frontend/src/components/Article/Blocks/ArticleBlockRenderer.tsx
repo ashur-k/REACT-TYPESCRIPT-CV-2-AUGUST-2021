@@ -4,6 +4,7 @@ import ArticleDiagram from "./ArticleDiagram/ArticleDiagram";
 import ArticleParagraph from "./ArticleParagraph/ArticleParagraph";
 import CopyButton from "../UI/CopyButton";
 import ArticleDesign from "./ArticleDesign/ArticleDesign";
+import ArticleGallery from "./ArticleGallery/ArticleGallery";
 import Prism from "prismjs";
 import "prismjs/components/prism-python";
 import { BookOpen } from "lucide-react";
@@ -368,6 +369,10 @@ const ArticleBlockRenderer = ({ blocks }: ArticleBlockRendererProps) => {
 
             case "design":
               elements.push(<ArticleDesign key={block.id} block={block} />);
+              break;
+
+            case "gallery":
+              elements.push(<ArticleGallery key={block.id} block={block} />);
               break;
 
             default:

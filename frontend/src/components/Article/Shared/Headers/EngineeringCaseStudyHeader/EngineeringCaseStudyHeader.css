@@ -1,0 +1,298 @@
+/* =========================================================
+   ENGINEERING CASE STUDY HEADER
+   ========================================================= */
+
+/* Main header wrapper */
+.engineering-case-study-header {
+  width: 100%;
+  overflow: hidden;
+  background: #172d42;
+  color: #ffffff;
+  max-width: 1000px; /* unified with container */
+  margin: 0 auto 35px;
+}
+
+/* Inner container that holds all content */
+.engineering-case-study-header__container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 70px 32px 30px;
+}
+
+/* =========================================================
+   TOP LABEL (ENGINEERING CASE STUDY)
+   ========================================================= */
+.engineering-case-study-header__top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.engineering-case-study-header__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #e96868;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Small red line before the label text */
+.engineering-case-study-header__label::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: #e22d15;
+}
+
+/* =========================================================
+   ARTICLE TITLE
+   ========================================================= */
+
+.engineering-case-study-header__title {
+  margin: 0 0 28px;
+  max-width: 900px;
+}
+
+.engineering-case-study-header__title h1 {
+  margin: 0;
+  color: #ffffff; /* default white for the rest of the text */
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+/* Colored highlights matching the promotional image */
+.title-highlight-red {
+  color: #e96868;
+}
+
+.title-highlight-green {
+  color: #00c853;
+}
+
+/* =========================================================
+   ARTICLE IMAGE
+   ========================================================= */
+.engineering-case-study-header__image {
+  position: relative;
+  width: 100%;
+  height: fit-content;
+  margin: 0 0 32px;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 6px; /* subtle polish */
+}
+
+.engineering-case-study-header__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* =========================================================
+   TECHNOLOGY STACK SECTION
+   ========================================================= */
+.engineering-case-study-technology {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+
+.engineering-case-study-technology h2 {
+  margin: 0 0 15px;
+  color: #d4d6dd;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.engineering-case-study-technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.engineering-case-study-technology-item {
+  padding: 8px 14px;
+  border: 1px solid var(--article-border, #496073);
+  border-radius: 4px;
+  color: #e4eaf0;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.85rem;
+  font-weight: 550;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Hover effect for technology badges */
+.engineering-case-study-technology-item:hover {
+  color: var(--article-accent, #e96868);
+  border-color: #fff;
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   ARTICLE OVERVIEW (INTRO TEXT)
+   ========================================================= */
+.engineering-case-study-overview {
+  max-width: 850px;
+  margin: 0 0 32px;
+}
+
+.engineering-case-study-overview p {
+  margin: 0 0 15px;
+  color: #c7d4df;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.engineering-case-study-overview p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   METADATA ROW
+   (Publication Date | Reading Time | Article Length | Code Examples)
+   ========================================================= */
+
+/* Single flex row that evenly distributes the four items */
+.engineering-case-study-header__metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  padding: 23px 0;
+  margin-bottom: 8px; /* reduced because it's now at the bottom */
+  border-top: 1px solid #496073;
+  border-bottom: 1px solid #496073;
+}
+
+/* Individual metadata item (label + value) */
+.engineering-case-study-header__metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* Small label with icon */
+.engineering-case-study-header__metadata-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9eafbd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+}
+
+.engineering-case-study-header__metadata-label svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #ff735e;
+  stroke-width: 1.8;
+}
+
+/* The actual value under the label */
+.engineering-case-study-header__metadata-item strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Vertical divider with filled circle in the middle */
+.engineering-case-study-header__metadata-divider {
+  width: 1px;
+  height: 42px;
+  background: #e96868;
+  position: relative;
+  flex-shrink: 0;
+  margin: 0 12px; /* space between content and the line */
+}
+
+/* Filled circle sitting in the center of the divider */
+.engineering-case-study-header__metadata-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e22d15;
+  box-shadow: 0 0 0 2px #172d42;
+}
+
+/* =========================================================
+   RESPONSIVE STYLES
+   ========================================================= */
+
+/* Tablet and below (≤ 768px) */
+@media (max-width: 768px) {
+  .engineering-case-study-header__container {
+    padding: 55px 24px 40px;
+  }
+
+  .engineering-case-study-header__title h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .engineering-case-study-overview p {
+    font-size: 15px;
+  }
+
+  /* Stack metadata items vertically */
+  .engineering-case-study-header__metadata {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  /* Turn vertical dividers into full-width horizontal lines */
+  .engineering-case-study-header__metadata-divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+  }
+
+  /* Hide the filled circle on mobile */
+  .engineering-case-study-header__metadata-divider::after {
+    display: none;
+  }
+
+  .engineering-case-study-header__image {
+    height: 250px;
+  }
+}
+
+/* Mobile (≤ 480px) */
+@media (max-width: 480px) {
+  .engineering-case-study-header__container {
+    padding: 42px 20px 32px;
+  }
+
+  .engineering-case-study-header__title h1 {
+    font-size: 32px;
+  }
+
+  .engineering-case-study-header__image {
+    height: 200px;
+  }
+}

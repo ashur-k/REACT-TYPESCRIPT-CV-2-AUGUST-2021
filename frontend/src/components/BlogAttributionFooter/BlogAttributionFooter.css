@@ -1,0 +1,36 @@
+.blog-attribution-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #dee2e6;
+  color: #6c757d;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 100%;
+}
+
+.blog-attribution-footer p {
+  margin: 0 0 10px;
+}
+
+.blog-attribution-footer p:first-child {
+  color: #495057;
+  font-weight: 600;
+}
+
+.blog-attribution-footer p:last-child {
+  margin-bottom: 0;
+  overflow-wrap: break-word;
+}
+
+.blog-attribution-footer-text {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 576px) {
+  .blog-attribution-footer {
+    margin-top: 30px;
+    padding-top: 16px;
+    font-size: 0.8125rem;
+  }
+}

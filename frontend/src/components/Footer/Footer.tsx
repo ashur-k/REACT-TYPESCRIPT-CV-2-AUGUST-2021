@@ -11,14 +11,16 @@ const Footer = () => {
   return (
     <div className="footer">
       <div className="footer_left">
-        <Typography className="footer_name">Ashur Kanwal</Typography>
+        <Typography className="footer_name">
+          <Copyright className="footer_copyright" /> Ashur Kanwal. All rights reserved.
+        </Typography>
       </div>
-      <div className="footer_right">
-        <Typography className="footer_copyright">
-          Coded by <Copyright />
-          <a href="/">ashurkanwal@yahoo.com</a>
-          <br />
-          <a href="/">Ashur Kanwal 2021 Resume Site.</a>
+      <div className="footer-text">
+        <Typography>
+          If you find any content on this site useful, you’re welcome to reference and share it. If
+          you reuse any part of it, please credit Ashur Kanwal and include a link back to the
+          original page so others can discover the source. For reproduction of substantial portions,
+          please seek prior permission by contacting me at ashurkanwal@yahoo.com.
         </Typography>
       </div>
     </div>
