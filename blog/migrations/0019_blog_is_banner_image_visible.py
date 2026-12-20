@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('blog', '0018_blog_published_at'),
+        ("blog", "0018_blog_published_at"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='blog',
-            name='is_banner_image_visible',
+            model_name="blog",
+            name="is_banner_image_visible",
             field=models.BooleanField(default=True),
         ),
     ]

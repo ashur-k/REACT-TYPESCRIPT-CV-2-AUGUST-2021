@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('blog', '0014_populate_blog_slugs_and_publish_existing'),
+        ("blog", "0014_populate_blog_slugs_and_publish_existing"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='blog',
-            name='is_legacy',
+            model_name="blog",
+            name="is_legacy",
             field=models.BooleanField(default=False),
         ),
     ]

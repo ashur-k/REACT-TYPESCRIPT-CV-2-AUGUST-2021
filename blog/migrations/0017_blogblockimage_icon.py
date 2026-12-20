@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('blog', '0016_alter_blogblock_block_type_blogblockimage'),
+        ("blog", "0016_alter_blogblock_block_type_blogblockimage"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='blogblockimage',
-            name='icon',
-            field=models.CharField(default='fa-solid', max_length=200),
+            model_name="blogblockimage",
+            name="icon",
+            field=models.CharField(default="fa-solid", max_length=200),
         ),
     ]

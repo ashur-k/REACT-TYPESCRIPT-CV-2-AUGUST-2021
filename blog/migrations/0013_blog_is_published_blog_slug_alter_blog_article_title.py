@@ -4,25 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('blog', '0012_blogblock_is_disabled'),
+        ("blog", "0012_blogblock_is_disabled"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='blog',
-            name='is_published',
+            model_name="blog",
+            name="is_published",
             field=models.BooleanField(default=False),
         ),
         migrations.AddField(
-            model_name='blog',
-            name='slug',
+            model_name="blog",
+            name="slug",
             field=models.SlugField(blank=True, max_length=300, null=True, unique=True),
         ),
         migrations.AlterField(
-            model_name='blog',
-            name='article_title',
+            model_name="blog",
+            name="article_title",
             field=models.CharField(max_length=300, unique=True),
         ),
     ]

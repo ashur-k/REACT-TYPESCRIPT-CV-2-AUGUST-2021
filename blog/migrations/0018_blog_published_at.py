@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('blog', '0017_blogblockimage_icon'),
+        ("blog", "0017_blogblockimage_icon"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='blog',
-            name='published_at',
+            model_name="blog",
+            name="published_at",
             field=models.DateTimeField(blank=True, null=True),
         ),
     ]
