@@ -2,7 +2,7 @@ import type { BlogArticle } from "../../../redux/interfaces/BlogArticleInterface
 
 import ArticleBlockRenderer from "../../../components/Article/Blocks/ArticleBlockRenderer";
 import ArticleTableOfContents from "../../../components/Article/Shared/ArticleTableOfContents";
-import ArticleCategories from "../../../components/Article/Shared/ArticleCategories";
+import EngineeringCaseStudyHeader from "../../../components/Article/Shared/Headers/EngineeringCaseStudyHeader/EngineeringCaseStudyHeader";
 import getIcon from "../../../helperFunctions/getIcon";
 import "./EngineeringCaseStudy.css";
 
@@ -75,21 +75,14 @@ const EngineeringCaseStudyTemplate = ({ article }: EngineeringCaseStudyTemplateP
 
   return (
     <main className="engineering-case-study">
-      <div className="engineering-case-study-container">
-        <header className="engineering-case-study-header">
-          <div className="engineering-case-study-eyebrow">
-            <span className="engineering-case-study-eyebrow-line" />
-            <span>ENGINEERING CASE STUDY</span>
-          </div>
-
-          <h1>{article.article_title}</h1>
-
-          {article.banner_image_path && (
-            <figure className="engineering-case-study-banner">
-              <img src={article.banner_image_path} alt={article.article_title} />
-            </figure>
-          )}
-
+      <EngineeringCaseStudyHeader
+        article={article}
+        readingTime={readingTime}
+        wordCount={wordCount}
+        codeExampleCount={codeExampleCount}
+      />
+      <div>
+        <div className="project-overview">
           {metrics.length > 0 && (
             <section
               className="engineering-case-study-overview-panel"
@@ -114,50 +107,9 @@ const EngineeringCaseStudyTemplate = ({ article }: EngineeringCaseStudyTemplateP
               </div>
             </section>
           )}
-          <h2 className="article-overview-heading">
-            <span className="article-overview-heading__accent" />
-            <span>Overview</span>
-          </h2>
-          <div className="engineering-case-study-overview">
-            {article.article_overview
-              .split(/\n\s*\n/)
-              .filter((paragraph) => paragraph.trim().length > 0)
-              .map((paragraph, index) => (
-                <p key={index}>{paragraph.trim()}</p>
-              ))}
-          </div>
-
-          {article.requirements.length > 0 && (
-            <section className="engineering-case-study-technology">
-              <h2>Technology Stack</h2>
-
-              <div className="engineering-case-study-technology-list">
-                {article.requirements.map((technology, index) => (
-                  <span
-                    key={`${technology}-${index}`}
-                    className="engineering-case-study-technology-item"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <div className="engineering-case-study-reading-info">
-            <span>
-              <b>{readingTime} min read</b>
-            </span>
-            <span>
-              <b>{wordCount.toLocaleString()} words</b>
-            </span>
-            <span>
-              <b>{codeExampleCount} Code snippets</b>
-            </span>
-          </div>
 
           {/* <ArticleCategories categories={article.category} /> */}
-        </header>
+        </div>
 
         <div className="engineering-case-study-reading-layout">
           <aside className="article-toc-sidebar">

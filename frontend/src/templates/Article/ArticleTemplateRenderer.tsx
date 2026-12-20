@@ -11,26 +11,34 @@ interface ArticleTemplateRendererProps {
 }
 
 const ArticleTemplateRenderer = ({ article }: ArticleTemplateRendererProps) => {
-  switch (article.presentation.template) {
-    case "technical_article":
-      return <TechnicalArticleTemplate article={article} />;
-    case "engineering_deep_dive":
-      return <EngineeringDeepDiveTemplate article={article} />;
-    case "step_by_step_tutorial":
-      return <StepByStepTutorialTemplate article={article} />;
-    case "engineering_case_study":
-      return <EngineeringCaseStudyTemplate article={article} />;
-    case "developer_notes":
-      return <DeveloperNotesTemplate article={article} />;
+  const renderTemplate = () => {
+    switch (article.presentation.template) {
+      case "technical_article":
+        return <TechnicalArticleTemplate article={article} />;
 
-    default:
-      return (
-        <div className="section pb_45 pt_45">
-          <h2>Article template unavailable</h2>
-          <p>This article uses a template that has not been implemented yet.</p>
-        </div>
-      );
-  }
+      case "engineering_deep_dive":
+        return <EngineeringDeepDiveTemplate article={article} />;
+
+      case "step_by_step_tutorial":
+        return <StepByStepTutorialTemplate article={article} />;
+
+      case "engineering_case_study":
+        return <EngineeringCaseStudyTemplate article={article} />;
+
+      case "developer_notes":
+        return <DeveloperNotesTemplate article={article} />;
+
+      default:
+        return (
+          <div className="section pb_45 pt_45">
+            <h2>Article template unavailable</h2>
+            <p>This article uses a template that has not been implemented yet.</p>
+          </div>
+        );
+    }
+  };
+
+  return <>{renderTemplate()}</>;
 };
 
 export default ArticleTemplateRenderer;

@@ -17,6 +17,7 @@ class BlogBlock(models.Model):
         READING_LINKS = "reading_links", "Reading Links"
         DIAGRAM = "diagram", "Diagram"
         DESIGN = "design", "Designed Content"
+        GALLERY = "gallery", "Image Gallery"
 
     blog = models.ForeignKey(
         Blog,
@@ -72,3 +73,45 @@ class BlogBlock(models.Model):
             f"{self.get_block_type_display()} "
             f"(Position {self.position})"
         )
+
+
+class BlogBlockImage(models.Model):
+    blog_block = models.ForeignKey(
+        BlogBlock,
+        on_delete=models.CASCADE,
+        related_name="images",
+    )
+
+    image = models.ImageField(
+        upload_to="blogs/blocks/galleries/",
+    )
+
+    alt_text = models.CharField(
+        max_length=255,
+        blank=True,
+    )
+    icon = models.CharField(max_length=200, null=False, blank=False, default="fa-solid")
+
+    caption = models.CharField(
+        max_length=255,
+        blank=True,
+    )
+
+    position = models.PositiveIntegerField(default=0)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Blog Block Image"
+        verbose_name_plural = "Blog Block Images"
+        ordering = ("position", "id")
+        indexes = (
+            models.Index(
+                fields=["blog_block", "position"],
+                name="blog_block_image_position_idx",
+            ),
+        )
+
+    def __str__(self):
+        return f"{self.blog_block} - Image {self.position}"

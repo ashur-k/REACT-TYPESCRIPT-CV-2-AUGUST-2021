@@ -27,14 +27,14 @@ export const blogArticles = () => {
   };
 };
 
-export const blogArticle = (id: number) => {
+export const blogArticle = (slug: string) => {
   return async (dispatch: Dispatch<BlogArticleAction>) => {
     dispatch({
       type: BlogArticleActionType.BLOG_ARTICLE_REQUEST,
     });
 
     try {
-      const { data } = await axios.get(`/api/articles/${id}/`);
+      const { data } = await axios.get(`/api/articles/${slug}/`);
 
       dispatch({
         type: BlogArticleActionType.BLOG_ARTICLE_SUCCESS,

@@ -9,10 +9,12 @@ import "./BlogCards.css";
 
 export const BlogCard: FunctionComponent<{
   blogId: number;
+  blogSlug: string;
   blogTitle: string;
   blogOverview: string;
   blogImagePath: string;
-}> = ({ blogId, blogTitle, blogOverview, blogImagePath }) => {
+  isLegacy: boolean;
+}> = ({ blogId, blogSlug, isLegacy, blogTitle, blogOverview, blogImagePath }) => {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
 
@@ -65,7 +67,10 @@ export const BlogCard: FunctionComponent<{
       </Card.Body>
 
       <Card.Footer className="blog-card-footer">
-        <Link to={`/blog-detail/${blogId}`} className="blog-card-button">
+        <Link
+          to={isLegacy ? `/blog-detail/${blogSlug}` : `/articles/${blogSlug}`}
+          className="blog-card-button"
+        >
           Explore the Article <span aria-hidden="true">→</span>
         </Link>
       </Card.Footer>

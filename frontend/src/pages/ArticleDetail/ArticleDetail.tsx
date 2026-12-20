@@ -9,16 +9,16 @@ import ArticleTemplateRenderer from "../../templates/Article/ArticleTemplateRend
 import "./ArticleDetail.css";
 
 const ArticleDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const dispatch = useAppDispatch();
 
   const { article, loading, error } = useAppSelector((state) => state.blogArticle);
 
   useEffect(() => {
-    if (id) {
-      dispatch(blogArticle(Number(id)));
+    if (slug) {
+      dispatch(blogArticle(slug));
     }
-  }, [dispatch, id]);
+  }, [dispatch, slug]);
 
   useEffect(() => {
     if (article) {

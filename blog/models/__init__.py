@@ -1,4 +1,4 @@
-from .blog_block import BlogBlock
+from .blog_block import BlogBlock, BlogBlockImage
 from .blog_presentation import BlogPresentation
 from .legacy_models import (
     Blog,
@@ -17,5 +17,6 @@ __all__ = [
     "BlogSectionImage",
     "BlogSectionTerminalCommand",
     "BlogBlock",
+    "BlogBlockImage",
     "BlogPresentation",
 ]

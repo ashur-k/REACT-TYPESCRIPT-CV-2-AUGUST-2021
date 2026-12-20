@@ -1,0 +1,255 @@
+.article-gallery {
+  margin: 3rem 0;
+}
+
+/* ===== Card ===== */
+.article-gallery-card {
+  background: #ffffff;
+  border-radius: 16px 16px 0 0; /* only top corners rounded */
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-bottom: none; /* remove bottom border so it connects */
+  box-shadow: none; /* move shadow to the combined block */
+  position: relative;
+}
+
+/* Thicker red top line */
+.article-gallery-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #ef4444;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Image area with nice padding */
+.article-gallery-image-wrapper {
+  padding: 2rem 2rem 1.25rem;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.article-gallery-image {
+  max-width: 100%;
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Footer */
+.article-gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.75rem 1.25rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.article-gallery-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.caption-icon {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+/* Controls */
+.article-gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.article-gallery-control {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.article-gallery-control:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  transform: scale(1.05);
+}
+
+.article-gallery-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.article-gallery-counter {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  min-width: 42px;
+  text-align: center;
+}
+
+/* ===== HOW IT WORKS ===== */
+/* ===== HOW IT WORKS - now with contrasting background ===== */
+.how-it-works {
+  margin-top: 0; /* remove gap so it joins the card */
+  padding: 2rem 1.75rem 2.25rem;
+  background: #f8fafc; /* soft cool gray - nice contrast to red */
+  border: 1px solid #e5e7eb;
+  border-top: none; /* so it connects with the card */
+  border-radius: 0 0 16px 16px; /* rounded only at the bottom */
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.07),
+    0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+/* Optional: thin red vertical line on the left for stronger connection */
+.how-it-works::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #ef4444;
+  border-radius: 0 0 0 16px;
+}
+
+.how-it-works-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ef4444;
+  margin-bottom: 0.6rem;
+}
+
+.how-it-works-dot {
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+.how-it-works-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.how-it-works-description {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4b5563;
+  max-width: 640px;
+}
+
+/* 3 feature cards */
+.how-it-works-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.feature-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-icon.purple {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.feature-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.feature-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.feature-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.2rem;
+}
+
+.feature-text {
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.article-gallery-empty {
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .article-gallery-image-wrapper {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .article-gallery-image {
+    max-height: 280px;
+  }
+
+  .article-gallery-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .article-gallery-controls {
+    align-self: flex-end;
+  }
+
+  .how-it-works-features {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
